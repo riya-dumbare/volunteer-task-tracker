@@ -1,21 +1,16 @@
 # Code0 Development Log
 
-**Date:** 30 December 2026  
 **Project:** Volunteer Task Tracker (MERN)
 
-## Activity 1: Project Analysis
+## Activity 1: Understanding the server setup
+- What I asked: Explain what server/server.js does, without changing files.
+- What Code0 said: It sets up Express with CORS and JSON parsing, has a health route, and uses port 5000 by default. It had no database or auth yet.
+- What I checked: Compared the explanation with my code and opened /api/health.
+- Outcome: Understood the base server before adding MongoDB.
 
-- **Task:** Asked Code0 to analyze the existing MERN project.
-- **What Code0 helped with:** [Add what it explained about the project structure and files.]
-- **What I verified independently:** [Add what you checked in the code.]
-- **Outcome:** [Add what you understood or learned.]
-
-## Activity 2: Database Setup
-
-- **Task:** Configure MongoDB Atlas connection.
-- **What Code0 helped with:** [Describe any assistance.]
-- **What I verified independently:** [Describe your checks.]
-- **Outcome:** [Record the connection status.]
-
-## Notes
-- Never include `.env` contents, passwords, API keys, or database credentials in this file.
+## Activity 2: Model validation review
+- What I asked: Review User.js and Task.js for missing validation, without changing files.
+- What Code0 found: A stray "ss" in User.js, and missing email format and length checks.
+- What I checked: Code0 called the "ss" a syntax error, but it would be a ReferenceError. I loaded both models after fixing them.
+- What I changed: Added email format and length limits. Left password, due date and user checks for the API.
+- Outcome: Both models load with stricter validation.
