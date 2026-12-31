@@ -21,3 +21,9 @@
 - What I checked: Tested register (201), login (200), wrong password (401) and duplicate email (409). I also noticed role was missing from the response.
 - What I changed: Restored password and role, added the JWT_SECRET check and rate limiting. Left error messages as they were.
 - Outcome: Register and login work with rate limiting.
+
+### 4. Task API review
+- Asked: Review the task controller, routes and auth middleware for authorization and validation bugs.
+- Code0 found: A past date written as "Dec 31 2025" was accepted.
+- Verified: Reproduced it (201), fixed it, and tested again (400).
+- Outcome: Due dates must now be real dates in YYYY-MM-DD format.
