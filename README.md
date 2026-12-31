@@ -26,7 +26,11 @@ PORT=5000
 In one terminal: `cd server`, `npm install`, `npm run dev`
 In another: `cd client`, `npm install`, `npm run dev`
 
-Accounts are created with `POST /api/auth/register` (name, email, password). All start as volunteers. To make a coordinator, change `role` in the database.
+Run `node seed.js` inside `server` to create demo accounts (local testing only):
+- Coordinator: coord@example.com / testpass123
+- Volunteer: vol@example.com / testpass123
+
+New users can sign up in the app as volunteers.
 
 ## Testing (manual)
 - Register: 201. Duplicate email: 409
@@ -35,7 +39,6 @@ Accounts are created with `POST /api/auth/register` (name, email, password). All
 - Coordinator creates a task: 201, lists tasks: 200
 
 ## Known limitations
-- No sign-up screen
 - No editing or deleting tasks
 - Token is stored in localStorage
 - No automated tests
@@ -45,3 +48,6 @@ Accounts are created with `POST /api/auth/register` (name, email, password). All
 See [CODE0_LOG.md](CODE0_LOG.md).
 
 ## Screenshots
+![Login](docs/login.png)
+![Coordinator dashboard](docs/coordinator.png)
+![Volunteer dashboard](docs/volunteer.png)
