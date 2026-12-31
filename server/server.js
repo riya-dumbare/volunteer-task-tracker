@@ -3,6 +3,7 @@ import cors from "cors";
 import "dotenv/config";
 import { connectDB } from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
+import taskRoutes from "./routes/taskRoutes.js";
 
 const app = express();
 app.use(cors());
@@ -13,7 +14,7 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
-
+app.use("/api/tasks", taskRoutes);
 app.use((err, req, res, next) => {
   if (err.code === 11000) return res.status(409).json({ message: "Email already registered" });
   if (err.name === "ValidationError") return res.status(400).json({ message: err.message });
