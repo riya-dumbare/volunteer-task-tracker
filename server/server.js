@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import "dotenv/config";
 import { connectDB } from "./config/db.js";
+import authRoutes from "./routes/authRoutes.js";
 
 const app = express();
 app.use(cors());
@@ -9,6 +10,16 @@ app.use(express.json());
 
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });
+});
+
+app.use("/api/auth", authRoutes);
+
+app.use((err, req, res, next) => {
+  if (err.code === 11000) return res.status(409).json({ message: "Email already registered" });
+  if (err.name === "ValidationError") return res.status(400).json({ message: err.message });
+  if (err.status === 400) return res.status(400).json({ message: "Invalid request body" });
+  console.error(err);
+  res.status(500).json({ message: "Something went wrong" });
 });
 
 const PORT = process.env.PORT || 5000;
