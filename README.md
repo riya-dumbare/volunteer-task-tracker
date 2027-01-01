@@ -15,6 +15,11 @@ React (Vite) client → Express REST API → MongoDB Atlas (Mongoose). Login use
 - `server/`: models, controllers, routes, middleware, config
 
 ## Run locally
+Requires Node.js and a MongoDB Atlas cluster.
+
+`git clone https://github.com/riya-dumbare/volunteer-task-tracker.git`
+
+Run `npm install` in `server` before running the seed script.
 Create `server/.env`:
 
 ```
@@ -37,6 +42,8 @@ New users can sign up in the app as volunteers.
 - Login: 200. Wrong password: 401
 - Tasks without login: 401
 - Coordinator creates a task: 201, lists tasks: 200
+- Past due date written as "Dec 31 2025": 400
+- In the browser: volunteer sees no task form and can change task status
 
 ## Known limitations
 - No editing or deleting tasks
