@@ -7,6 +7,7 @@ A small app for an NGO coordinator to assign tasks to volunteers and track progr
 - Coordinator creates and assigns tasks with due dates
 - Volunteers see their own tasks and update status
 - Status filter and overdue label
+- New users can sign up as volunteers
 
 ## Tech and architecture
 React (Vite) client → Express REST API → MongoDB Atlas (Mongoose). Login uses JWT, and passwords are hashed with bcrypt.
@@ -52,6 +53,7 @@ New users can sign up in the app as volunteers.
 - API address is hard-coded for local use
 
 ## Code0 usage
+I used the Code0 VS Code extension to understand the server code and to review the models, authentication and task APIs. I asked it not to change files, checked its findings myself and made the edits by hand.
 ### 1. Understanding the server setup
 - Asked: Explain what server/server.js does, without changing files.
 - Code0 said: It sets up Express with CORS and JSON parsing, a health route and port 5000 by default, with no database or auth yet.
